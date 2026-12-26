@@ -1,0 +1,138 @@
+/* ===== Variables de couleurs (thème clair) ===== */
+:root {
+  --fond: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --carte: #ffffff;
+  --texte: #1f2937;
+  --discret: #6b7280;
+  --bordure: #e5e7eb;
+  --surface: #f9fafb;
+  --accent: #5b4bd6;
+  --danger: #c62828;
+}
+
+/* ===== Thème sombre ===== */
+:root[data-theme="sombre"] {
+  --fond: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+  --carte: #1e293b;
+  --texte: #f1f5f9;
+  --discret: #a5b4c8;
+  --bordure: #334155;
+  --surface: #273449;
+  --accent: #8b7cf6;
+  --danger: #ff8a80;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond) fixed;
+  color: var(--texte);
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.application {
+  width: 100%;
+  max-width: 540px;
+  background: var(--carte);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
+}
+
+/* ===== En-tête ===== */
+.entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+h1 { font-size: 2rem; }
+.date { color: var(--discret); }
+.date::first-letter { text-transform: uppercase; }
+.bouton-theme { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); font-size: 1.3rem; }
+
+/* ===== Formulaire ===== */
+.formulaire { display: flex; gap: 10px; }
+#saisie {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.formulaire button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: transform .15s, filter .15s;
+}
+.formulaire button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.erreur { min-height: 24px; color: var(--danger); font-size: .9rem; padding-top: 4px; }
+.secouer { animation: secouer .3s; }
+
+/* ===== Progression et filtres ===== */
+.progression { height: 6px; background: var(--bordure); border-radius: 3px; overflow: hidden; }
+.barre { height: 100%; width: 0; background: linear-gradient(90deg, #667eea, #22c55e); transition: width .4s; }
+
+.filtres { display: flex; gap: 6px; margin: 18px 0; background: var(--surface); padding: 5px; border-radius: 12px; }
+.filtres button { flex: 1; padding: 8px; border-radius: 9px; color: var(--discret); }
+.filtres button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* ===== Liste des tâches ===== */
+.liste { list-style: none; }
+.tache {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.tache.nouvelle { animation: apparaitre .3s ease; }
+.tache input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+.texte { flex: 1; overflow-wrap: anywhere; min-width: 0; }
+.tache.terminee .texte { text-decoration: line-through; color: var(--discret); }
+.champ-edition {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--carte);
+}
+.action { padding: 4px 8px; border-radius: 8px; color: var(--discret); }
+.action:hover { background: var(--bordure); }
+.action.supprimer:hover { color: var(--danger); }
+
+/* ===== Pied de page ===== */
+.vide { text-align: center; color: var(--discret); padding: 24px 0; }
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; color: var(--discret); }
+.effacer { color: var(--danger); }
+.effacer:hover { text-decoration: underline; }
+.astuce { text-align: center; font-size: .8rem; color: var(--discret); margin-top: 18px; }
+
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+@keyframes apparaitre { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes secouer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+@media (max-width: 420px) {
+  body { padding: 16px 10px; }
+  .application { padding: 18px; }
+  .formulaire { flex-direction: column; }
+  #saisie { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="application">
+    <header class="entete">
+      <div>
+        <h1>Mes tâches</h1>
+        <p id="date" class="date"></p>
+      </div>
+      <button type="button" id="bouton-theme" class="bouton-theme" aria-label="Changer de thème">◐</button>
+    </header>
+
+    <!-- Le formulaire gère à la fois le bouton et la touche Entrée -->
+    <form id="formulaire" class="formulaire" novalidate>
+      <label for="saisie" class="visuellement-cache">Nouvelle tâche</label>
+      <input type="text" id="saisie" placeholder="Que devez-vous faire ?" maxlength="120" autocomplete="off">
+      <button type="submit">Ajouter</button>
+    </form>
+    <p id="erreur" class="erreur" role="alert"></p>
+
+    <div class="progression" aria-hidden="true">
+      <div id="barre" class="barre"></div>
+    </div>
+
+    <nav class="filtres" aria-label="Filtrer les tâches">
+      <button type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+      <button type="button" data-filtre="actives" aria-pressed="false">Actives</button>
+      <button type="button" data-filtre="terminees" aria-pressed="false">Terminées</button>
+    </nav>
+
+    <ul id="liste" class="liste"></ul>
+    <p id="vide" class="vide"></p>
+
+    <footer class="pied">
+      <span id="compteur" aria-live="polite"></span>
+      <button type="button" id="effacer" class="effacer">Effacer les terminées</button>
+    </footer>
+
+    <p class="astuce">Astuce : double-cliquez sur une tâche pour la modifier.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
